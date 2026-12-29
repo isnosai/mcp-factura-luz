@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "isnos-mcp-factura-luz"
+version = "0.1.0"
+description = "MCP server that checks Colombian electricity bills (Enel, EPM) against the published regulated tariffs. Unofficial, non-commercial, no personal data."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Isnos AI" }]
+keywords = ["mcp", "model-context-protocol", "colombia", "electricity", "enel", "epm", "creg", "claude"]
+dependencies = ["mcp>=1.30,<3"]
+
+[project.urls]
+Repository = "https://github.com/isnosai/mcp-factura-luz"
+
+[project.scripts]
+factura-luz = "factura_luz.server:main"
+isnos-mcp-factura-luz = "factura_luz.server:main"
+factura-luz-demo = "factura_luz.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/factura_luz"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

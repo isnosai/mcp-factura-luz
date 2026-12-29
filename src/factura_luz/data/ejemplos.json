@@ -1,0 +1,34 @@
+{
+  "aviso": "FACTURAS DE PRUEBA con datos inventados. No corresponden a ninguna persona ni cuenta real.",
+  "ejemplos": {
+    "enel-estrato-3": {
+      "titulo": "Enel, Bogotá, estrato 3: la energía cuadra, pero hay dos cobros que no son luz",
+      "factura": {
+        "empresa": "enel", "estrato": 3, "mes_tarifa": "2026-08", "periodo_desde": "2026-07-10", "periodo_hasta": "2026-08-09",
+        "lectura_anterior": 10230, "lectura_actual": 10418, "consumo_kwh": 188, "tarifa_kwh": 863.6052,
+        "valor_energia_cop": 162358, "subsidio_cop": 16840, "consumo_promedio_kwh": 181,
+        "otros_cobros": [{"concepto": "Seguro hogar protegido", "valor_cop": 12900}, {"concepto": "Asistencia eléctrica 24 horas", "valor_cop": 8500}],
+        "total_a_pagar_cop": 166918
+      }
+    },
+    "enel-lectura": {
+      "titulo": "Enel, estrato 4: las lecturas no dan lo que cobran",
+      "factura": {
+        "empresa": "enel", "estrato": 4, "mes_tarifa": "2026-06", "dias_facturados": 31,
+        "lectura_anterior": 5520, "lectura_actual": 5732, "consumo_kwh": 252, "tarifa_kwh": 875.8926,
+        "valor_energia_cop": 220725, "consumo_promedio_kwh": 205,
+        "total_a_pagar_cop": 220725
+      }
+    },
+    "epm-meta": {
+      "titulo": "EPM, Medellín, estrato 2: recargo por pasarse de la meta cobrado como si fuera estrato 4",
+      "factura": {
+        "empresa": "epm", "estrato": 2, "mes_tarifa": "2026-10", "dias_facturados": 31,
+        "lectura_anterior": 88412, "lectura_actual": 88627, "consumo_kwh": 215, "tarifa_kwh": 991.29,
+        "valor_energia_cop": 213127, "subsidio_cop": 59472, "meta_kwh_dia": 5.2, "recargo_meta_cop": 18676,
+        "otros_cobros": [{"concepto": "Aseo", "valor_cop": 28450}],
+        "total_a_pagar_cop": 200781
+      }
+    }
+  }
+}
