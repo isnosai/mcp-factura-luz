@@ -20,6 +20,7 @@ except ImportError:  # SDK 1.x
     from mcp.server.fastmcp import FastMCP as _Servidor
     from mcp.server.fastmcp.exceptions import ToolError
 
+from .hogar import Hogar
 from .revisor import Revisor, _mes_de
 from .tarifas import COMPONENTES, Tarifas, normalizar_empresa
 
@@ -41,6 +42,10 @@ teléfono ni correo: la herramienta no los necesita y no tiene dónde recibirlos
 - Los hallazgos 'alerta' son posibles errores, no certezas: dilo así.
 - Muestra primero el veredicto y el resumen. Explica cada hallazgo en palabras simples.
 - Si hay alertas, ofrece el texto_reclamo; la persona lo completa con su cuenta y lo envía ella.
+- Para '¿cuánto debería pagar?' o '¿es normal mi consumo?', usa estimar_consumo_hogar con municipio,
+  estrato, personas y los aparatos que la persona tenga. Pregunta por los que más gastan: nevera (tamaño
+  y edad), ducha eléctrica, calentador, aire acondicionado y carro eléctrico. Es una estimación, no
+  sirve para reclamar; si trae su consumo real, compáralo con consumo_factura_kwh.
 - Aclara que el proyecto no es oficial y que el PDF de la empresa manda. No es asesoría legal.
 """
 
@@ -59,6 +64,12 @@ def _revisor() -> Revisor:
     if "r" not in _estado:
         _estado["r"] = Revisor(Tarifas.cargar())
     return _estado["r"]
+
+
+def _hogar() -> Hogar:
+    if "h" not in _estado:
+        _estado["h"] = Hogar(_revisor())
+    return _estado["h"]
 
 
 def _ejemplos() -> dict[str, Any]:
@@ -131,6 +142,52 @@ def calcular_energia(
         return _revisor().calcular(empresa, mes, estrato, consumo_kwh, propiedad_activos, dias, bajo_1000_msnm)
     except ValueError as e:
         raise ToolError(str(e)) from e
+
+
+class Aparato(BaseModel):
+    id: str = Field(description="nevera, ducha, calentador, lavadora, secadora, plancha, bombillos, televisor, computador, "
+                                "escritorio, router, microondas, licuadora, estufa, airfryer, ventilador, aire, secador, carro u otro.")
+    cantidad: int = Field(1, ge=0, le=100)
+    tamano: Literal["pequena", "mediana", "grande"] | None = Field(None, description="Solo nevera.")
+    edad: Literal["eficiente", "menos_de_1", "1_a_5", "6_a_10", "11_a_15", "16_a_20", "mas_de_20"] | None = Field(
+        None, description="Solo nevera: 'eficiente' si es nueva con etiqueta A o B; si no, los años que tiene.")
+    tipo: Literal["led", "ahorrador", "incandescente"] | None = Field(None, description="Solo bombillos.")
+    potencia_w: float | None = Field(None, ge=0, le=20000, description="Si la persona sabe la potencia de la placa.")
+    horas_dia: float | None = Field(None, ge=0, le=24)
+    horas_mes: float | None = Field(None, ge=0, le=720, description="Microondas y licuadora: horas al mes del hogar.")
+    horas_persona_mes: float | None = Field(None, ge=0, le=200, description="Ducha y plancha: horas al mes por persona.")
+    cargas_semana: float | None = Field(None, ge=0, le=50, description="Lavadora y secadora.")
+    km_mes: float | None = Field(None, ge=0, le=20000, description="Carro eléctrico.")
+    descripcion: str | None = Field(None, max_length=40, description="Solo para 'otro': qué aparato es, p. ej. consola.")
+
+
+@servidor.tool(title="Estimar el consumo de un hogar", annotations=SOLO_LECTURA)
+def estimar_consumo_hogar(
+    estrato: Annotated[int, Field(ge=1, le=6)],
+    personas: Annotated[int, Field(ge=1, le=30, description="Personas que viven en la casa.")],
+    municipio: Annotated[str | None, Field(description="Municipio, p. ej. 'Bogotá', 'Medellín', 'Girardot'. Define empresa, clima y subsidio.")] = None,
+    aparatos: Annotated[list[Aparato] | None, Field(description="Aparatos de la casa. Vacío: un hogar típico del clima.")] = None,
+    empresa: Annotated[Empresa | None, Field(description="Solo si el municipio no está en la lista.")] = None,
+    altitud_m: Annotated[float | None, Field(ge=0, le=4000, description="Solo si el municipio no está en la lista.")] = None,
+    mes: Annotated[str | None, Field(description="Mes del pliego AAAA-MM. Vacío: el más reciente.")] = None,
+    propiedad_activos: Annotated[Propiedad, Field(description=PROPIEDAD_DESC)] = "operador",
+    consumo_factura_kwh: Annotated[float | None, Field(ge=0, le=100000, description="Consumo real de la factura, para compararlo.")] = None,
+) -> dict[str, Any]:
+    """Cuántos kWh al mes debería gastar una casa según sus aparatos y cuánto costaría esa energía con el pliego.
+    Cada aparato trae su fórmula y su fuente (UPME o valor de placa típico). Es una estimación con margen de ±20 %:
+    sirve para saber si un consumo es razonable y qué ahorra más, no para reclamar."""
+    try:
+        lista = [a.model_dump(exclude_none=True) for a in aparatos] if aparatos else None
+        return _hogar().estimar(estrato, personas, municipio, empresa, altitud_m, lista, mes, propiedad_activos, consumo_factura_kwh)
+    except ValueError as e:
+        raise ToolError(str(e)) from e
+
+
+@servidor.tool(title="Ver los aparatos y municipios", annotations=SOLO_LECTURA)
+def ver_aparatos_y_municipios() -> dict[str, Any]:
+    """Aparatos que sabe calcular, con sus supuestos y fuentes, y municipios con empresa, altitud y clima."""
+    h = _hogar()
+    return {**h.catalogo(), "municipios": h.municipios(), "aviso_municipios": h.d["municipios"]["aviso"]}
 
 
 @servidor.tool(title="Ver tarifas publicadas", annotations=SOLO_LECTURA)

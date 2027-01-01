@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Te cobraron bien la luz? · Revisor de facturas de Enel y EPM</title>
-<meta name="description" content="Compara tu factura de luz de Enel o EPM con el pliego tarifario que publican cada mes. Gratis, en tu navegador y sin datos personales. Proyecto abierto y no oficial de Isnos AI.">
+<meta name="description" content="Compara tu factura de luz de Enel o EPM con el pliego tarifario que publican cada mes y calcula cuánto debería gastar tu casa según sus aparatos. Gratis, en tu navegador y sin datos personales. Proyecto abierto y no oficial de Isnos AI.">
 <meta property="og:title" content="¿Te cobraron bien la luz?">
 <meta property="og:description" content="Compara tu factura de Enel o EPM con las tarifas del mes. Gratis, en tu navegador, sin datos personales.">
 <style>
   :root { --bg:#f7f5f0; --card:#fff; --ink:#1c1d20; --muted:#62656d; --line:#e4dfd5; --ok:#1c7a45; --warn:#a84a08; --bad:#b3261e; --wa:#128c4a; --r:16px;
           --marca:#0e5c63; --suave:#e8f3f3; --lima:#9ccc3a; }
   * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
   html { scroll-behavior:smooth; }
   body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
   h1,h2,h3,p { margin:0; }
@@ -108,6 +109,28 @@
   .rc { padding:24px 24px 18px; } .rc h2 { font-size:22px; padding-right:44px; margin-bottom:6px; }
   .rc dl { margin:14px 0 0; } .rc dt { font-weight:650; margin-top:12px; } .rc dd { margin:2px 0 0; color:var(--muted); font-size:15px; }
   .x { position:sticky; float:right; top:12px; margin:12px 12px 0 0; width:44px; height:44px; border:0; border-radius:50%; background:#efebe2; font-size:20px; cursor:pointer; z-index:1; }
+
+  .modos { display:flex; gap:8px; margin:0 0 18px; flex-wrap:wrap; }
+  .modos button { min-height:46px; padding:8px 18px; border:1.5px solid #cdc6b8; border-radius:999px; background:var(--card); font-weight:650; cursor:pointer; }
+  .modos button[aria-selected=true] { background:var(--marca); border-color:var(--marca); color:#fff; }
+  .grupo { margin:14px 0 4px; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  .ap { border:1px solid var(--line); border-radius:12px; padding:10px 12px; margin-top:8px; }
+  .ap:has(> label input:checked) { border-color:var(--marca); background:#fbfdfd; }
+  .ap > label { display:flex; gap:10px; align-items:center; font-weight:600; cursor:pointer; }
+  .ap > label input { width:20px; height:20px; accent-color:var(--marca); flex:none; }
+  .ap .mas-ap { display:none; grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); gap:8px; margin-top:10px; }
+  .ap:has(> label input:checked) .mas-ap { display:grid; }
+  .ap .mas-ap label { font-size:13px; color:var(--muted); }
+  .ap .mas-ap input, .ap .mas-ap select { display:block; width:100%; min-height:40px; margin-top:3px; border:1.5px solid #cdc6b8; border-radius:10px; padding:0 8px; background:var(--card); font-size:15px; }
+  .ap .fuente { grid-column:1/-1; font-size:12.5px; color:var(--muted); }
+  .paso { display:flex; align-items:center; gap:6px; }
+  .paso button { width:44px; height:44px; border:1.5px solid #cdc6b8; border-radius:12px; background:var(--card); font-size:20px; cursor:pointer; }
+  .paso output { min-width:44px; text-align:center; font-size:20px; font-weight:700; }
+  .barras { margin-top:12px; }
+  .barra { display:grid; grid-template-columns:minmax(120px,1.2fr) 2fr auto; gap:10px; align-items:center; font-size:14px; padding:5px 0; }
+  .barra .b { height:14px; border-radius:7px; background:var(--marca); min-width:2px; }
+  .barra small { color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .fuentes li { margin-top:6px; font-size:13.5px; color:var(--muted); }
   footer { color:var(--muted); font-size:13px; padding-bottom:40px !important; }
 
   @media (max-width:900px) {
@@ -123,7 +146,8 @@
 <header class="hero"><div class="ancho">
   <div>
     <h1>¿Te cobraron bien la luz?</h1>
-    <p>Escribe los números de tu factura y la comparamos con las tarifas que la empresa publica cada mes: el consumo, la tarifa de tu estrato, el subsidio, el recargo por la meta y los cobros que no son energía.</p>
+    <p id="intro-revisar">Escribe los números de tu factura y la comparamos con las tarifas que la empresa publica cada mes: el consumo, la tarifa de tu estrato, el subsidio, el recargo por la meta y los cobros que no son energía.</p>
+    <p id="intro-hogar" hidden>Dinos dónde vives, cuántos son en la casa y qué aparatos tienen. Calculamos cuántos kWh deberían gastar, cuánto costaría esa energía con la tarifa del mes y qué te ahorra más, con los consumos de los estudios de la UPME.</p>
     <div class="sello">🔒 Solo números. Sin nombre, dirección ni número de cuenta, y nada sale de tu navegador.</div>
   </div>
   <fieldset class="empresas" id="empresas">
@@ -133,7 +157,11 @@
   </fieldset>
 </div></header>
 <main class="ancho">
-  <div class="armar">
+  <div class="modos" role="tablist" aria-label="Qué quieres hacer">
+    <button type="button" role="tab" id="t-revisar" aria-selected="true" aria-controls="m-revisar">Revisar mi factura</button>
+    <button type="button" role="tab" id="t-hogar" aria-selected="false" aria-controls="m-hogar">¿Cuánto debería gastar mi casa?</button>
+  </div>
+  <div class="armar" id="m-revisar" role="tabpanel" aria-labelledby="t-revisar">
   <form class="card" id="f" autocomplete="off" novalidate>
     <div class="campo"><div class="t" id="l-es">Estrato <button type="button" data-guia>¿Dónde está cada dato?</button></div><div class="chips" id="estrato" role="group" aria-labelledby="l-es"></div></div>
     <div class="campo"><label class="t" for="mes_tarifa">Mes de la factura</label>
@@ -187,6 +215,36 @@
     <p style="margin-top:16px"><button type="button" class="btn" data-guia>¿Dónde está cada dato en la factura?</button></p>
   </div></section>
   </div>
+  <div class="armar" id="m-hogar" role="tabpanel" aria-labelledby="t-hogar" hidden>
+  <form class="card" id="fh" autocomplete="off" novalidate>
+    <div class="campo"><label class="t" for="h-municipio">Municipio</label>
+      <div class="caja"><select id="h-municipio"></select></div>
+      <div id="h-otro" hidden>
+        <div class="dos" style="margin-top:8px">
+          <div class="caja"><select id="h-empresa" aria-label="Empresa"><option value="enel">Enel</option><option value="epm">EPM</option></select></div>
+          <div class="caja"><input id="h-altitud" inputmode="numeric" placeholder="Altitud (m)" aria-label="Altitud en metros"><span>m</span></div>
+        </div>
+      </div>
+      <p class="nota" id="h-clima" style="margin-top:6px"></p></div>
+    <div class="campo"><div class="t" id="l-hes">Estrato</div><div class="chips" id="h-estrato" role="group" aria-labelledby="l-hes"></div></div>
+    <div class="campo"><div class="t" id="l-per">Personas en la casa</div>
+      <div class="paso" role="group" aria-labelledby="l-per"><button type="button" id="h-menos" aria-label="Una persona menos">−</button><output id="h-personas" aria-live="polite">3</output><button type="button" id="h-mas" aria-label="Una persona más">+</button></div></div>
+    <div class="campo"><label class="t" for="h-mes">Tarifa de</label><div class="caja"><select id="h-mes"></select></div></div>
+    <div class="t" style="margin-top:6px">Aparatos <span>(marca los que tienes)</span></div>
+    <p class="nota">Ya marqué los de una casa común en tu clima. Ajusta las horas si las sabes.</p>
+    <div id="h-aparatos"></div>
+    <div id="h-otros"></div>
+    <button type="button" class="mas" id="h-agregar">+ Otro aparato</button>
+    <details style="margin-top:14px"><summary>Compararlo con mi factura</summary>
+      <div class="campo"><label class="t" for="h-factura">Consumo de tu última factura <span>(kWh)</span></label>
+        <div class="caja"><input id="h-factura" inputmode="decimal" placeholder="Ej.: 188"><span>kWh</span></div></div>
+    </details>
+    <button class="go" id="h-go" type="submit" disabled style="margin-top:14px">Cargando…</button>
+    <div id="h-estado" role="status"></div>
+  </form>
+  <section id="h-res" aria-live="polite"><div class="card vacio"><div class="em" aria-hidden="true">🏠</div><h2>Aquí va lo que debería gastar tu casa</h2>
+    <p>Cada aparato usa el consumo promedio que midió la UPME en hogares colombianos, o el valor típico de su etiqueta cuando no hay dato oficial. Verás de dónde sale cada número.</p></div></section>
+  </div>
 </main>
 <footer class="ancho">
   Hecho por <a href="https://isnosai.com">Isnos AI</a>. Proyecto abierto y <b>no oficial</b>, sin relación con Enel Colombia ni con EPM; sus nombres se usan solo para decir de dónde vienen las tarifas. Las tarifas son una transcripción con fecha de los pliegos públicos y pueden tener errores: el PDF oficial y tu factura mandan. No es asesoría legal. La página carga Python (Pyodide) desde jsDelivr; lo que escribes se procesa en tu navegador y no se envía. Código con <a href="https://github.com/isnosai/mcp-factura-luz/blob/main/LICENSE">licencia MIT</a>. También se puede usar <a href="https://github.com/isnosai/mcp-factura-luz">dentro de Claude</a>.
@@ -209,7 +267,7 @@
 <script>
 const BASES = ["../src/factura_luz/", "src/factura_luz/"];
 const FRESCO = { cache: "no-cache" };
-const ARCHIVOS = ["__init__.py", "tarifas.py", "revisor.py", "data/__init__.py", "data/tarifas.json", "data/ejemplos.json"];
+const ARCHIVOS = ["__init__.py", "tarifas.py", "revisor.py", "hogar.py", "data/__init__.py", "data/tarifas.json", "data/ejemplos.json", "data/hogar.json"];
 const NUMEROS = ["consumo_kwh","valor_energia_cop","subsidio_cop","contribucion_cop","lectura_anterior","lectura_actual","dias_facturados","tarifa_kwh",
   "consumo_promedio_kwh","meta_kwh_dia","recargo_meta_cop","total_a_pagar_cop","factor_multiplicacion"];
 const COLORES = {G:"#0e5c63", D:"#4f9aa0", R:"#c0392b", T:"#9ccc3a", Cv:"#e0a23b", PR:"#8a7f72"};
@@ -360,8 +418,198 @@ async function iniciar() {
   py.runPython(await (await fetch("boot.py", FRESCO)).text());
   revisar = py.globals.get("revisar");
   $("go").disabled = false; $("go").textContent = "Revisar mi factura"; $("estado").textContent = "";
+  estimar = py.globals.get("estimar");
+  armarHogar(JSON.parse(py.globals.get("catalogo")()));
 }
-iniciar().catch(e => { $("estado").textContent = "No se pudo cargar el revisor: " + e.message + "."; $("go").textContent = "No disponible"; });
+iniciar().catch(e => {
+  $("estado").textContent = "No se pudo cargar el revisor: " + e.message + "."; $("go").textContent = "No disponible";
+  $("h-estado").textContent = "No se pudo cargar la calculadora: " + e.message + "."; $("h-go").textContent = "No disponible";
+});
+
+// ---------------------------------------------------------------- modos
+function modo(m) {
+  const hogar = m === "hogar";
+  $("m-revisar").hidden = hogar; $("m-hogar").hidden = !hogar;
+  $("t-revisar").setAttribute("aria-selected", !hogar); $("t-hogar").setAttribute("aria-selected", hogar);
+  $("empresas").hidden = hogar; $("intro-revisar").hidden = hogar; $("intro-hogar").hidden = !hogar;
+  if (history.replaceState) history.replaceState(null, "", hogar ? "#hogar" : location.pathname + location.search);
+}
+$("t-revisar").onclick = () => modo("revisar");
+$("t-hogar").onclick = () => modo("hogar");
+if (location.hash === "#hogar") modo("hogar");
+
+// ---------------------------------------------------------------- calculadora por hogar
+let estimar = null, CAT = null, MUN = [], tocado = false;
+const CLIMA_DE = alt => alt >= 2000 ? "frio" : alt >= 1000 ? "templado" : "calido";
+const fmt = (n, d = 1) => Number(n).toLocaleString("es-CO", { maximumFractionDigits: d });
+$("h-estrato").innerHTML = [1,2,3,4,5,6].map(e => `<label><input type="radio" name="h-estrato" value="${e}" ${e === 3 ? "checked" : ""}><span>${e}</span></label>`).join("");
+const personas = () => +$("h-personas").value;
+$("h-menos").onclick = () => { $("h-personas").value = Math.max(1, personas() - 1); $("h-personas").textContent = $("h-personas").value; pistas(); };
+$("h-mas").onclick = () => { $("h-personas").value = Math.min(20, personas() + 1); $("h-personas").textContent = $("h-personas").value; pistas(); };
+$("h-personas").value = 3;
+
+function lugar() {
+  const v = $("h-municipio").value;
+  if (v === "otro") { const alt = numeroTexto($("h-altitud").value); return { empresa: $("h-empresa").value, altitud: Number.isFinite(alt) ? alt : null, otro: true }; }
+  const m = MUN.find(x => x.id === v); return { empresa: m.empresa, altitud: m.altitud_m, nombre: m.nombre };
+}
+const numeroTexto = v => { v = String(v || "").trim(); if (!v) return null; const n = Number(v.replace(/\s/g, "").replace(",", ".")); return Number.isFinite(n) ? n : NaN; };
+const clima = () => { const l = lugar(); return CLIMA_DE(l.altitud ?? (l.empresa === "enel" ? 2640 : 1495)); };
+const valorClima = (v, c) => (v && typeof v === "object") ? v[c] : v;
+
+const TIPICO = { nevera: 1, bombillos: 1, televisor: 1, lavadora: 1, plancha: 1, licuadora: 1, microondas: 1, router: 1, computador: 1 };
+function campo(id, etiqueta, ph, extra = "") { return `<label>${etiqueta}<input data-k="${id}" inputmode="decimal" placeholder="${esc(ph)}" ${extra}></label>`; }
+function opciones(k, obj, sel) { return `<select data-k="${k}">` + Object.entries(obj).map(([v, t]) => `<option value="${v}" ${v === sel ? "selected" : ""}>${esc(t)}</option>`).join("") + `</select>`; }
+
+function armarHogar(cat) {
+  CAT = cat; MUN = cat.municipios;
+  const grupo = e => MUN.filter(m => m.empresa === e).map(m => `<option value="${m.id}">${esc(m.nombre)}</option>`).join("");
+  $("h-municipio").innerHTML = `<optgroup label="Enel · Bogotá y Cundinamarca">${grupo("enel")}</optgroup><optgroup label="EPM · Antioquia">${grupo("epm")}</optgroup><option value="otro">Otro municipio…</option>`;
+  const fuente = k => cat.fuentes[k] ? cat.fuentes[k].nombre : "";
+  const n = cat.nevera;
+  const filas = [{ id: "nevera", nombre: "Nevera", grupo: "Cocina", calculo: "nevera", fuente: n.fuente }].concat(cat.aparatos);
+  let html = "", g = null;
+  const orden = ["Cocina", "Agua caliente", "Ropa", "Iluminación", "Entretenimiento", "Trabajo y estudio", "Clima", "Otros"];
+  filas.sort((a, b) => orden.indexOf(a.grupo) - orden.indexOf(b.grupo));
+  for (const a of filas) {
+    if (a.grupo !== g) { g = a.grupo; html += `<div class="grupo">${esc(g)}</div>`; }
+    let mas = "";
+    const cant = campo("cantidad", "Cantidad", "1");
+    const pot = a.potencia_w != null ? campo("potencia_w", "Potencia (W)", fmt(a.potencia_w, 0)) : "";
+    if (a.calculo === "nevera") mas = cant + `<label>Tamaño${opciones("tamano", n.tamanos, "mediana")}</label><label>Edad${opciones("edad", n.edades, "6_a_10")}</label>`;
+    else if (a.calculo === "bombillos") mas = campo("cantidad", "Cuántos", "", `data-ph="bombillos"`) + `<label>Tipo${opciones("tipo", {led: "LED", ahorrador: "Ahorrador", incandescente: "Incandescente"}, "led")}</label>` + campo("horas_dia", "Horas al día", fmt(a.horas_dia));
+    else if (a.id === "ducha") mas = campo("minutos", "Minutos por persona al día", fmt(a.horas_persona_mes.frio * 60 / 30)) + pot;
+    else if (a.calculo === "horas_persona_mes") mas = campo("horas_persona_mes", "Horas al mes por persona", "", `data-ph="hpm"`) + pot;
+    else if (a.calculo === "horas_hogar_mes") mas = campo("horas_mes", "Horas al mes", "", `data-ph="hhm"`) + pot;
+    else if (a.calculo === "horas_dia") mas = cant + campo("horas_dia", "Horas al día", "", `data-ph="hd"`) + pot;
+    else if (a.calculo === "cargas") mas = campo("cargas_semana", "Cargas a la semana", "", `data-ph="personas"`) + campo("kg_por_carga", "Kilos por carga", fmt(a.kg_por_carga, 0));
+    else if (a.calculo === "horas_carga") mas = campo("cargas_semana", "Cargas a la semana", "", `data-ph="mitad"`) + pot;
+    else if (a.calculo === "km") mas = campo("km_mes", "Km al mes", fmt(a.km_mes, 0));
+    const f = [fuente(a.fuente), a.fuente_potencia ? "Potencia: " + fuente(a.fuente_potencia) : ""].filter(Boolean).join(" · ");
+    html += `<div class="ap" data-id="${a.id}"><label><input type="checkbox" ${TIPICO[a.id] ? "checked" : ""}> ${esc(a.nombre)}</label>
+      <div class="mas-ap">${mas}<p class="fuente">${esc(a.nota || "")} Fuente: ${esc(f)}</p></div></div>`;
+  }
+  $("h-aparatos").innerHTML = html;
+  $("h-aparatos").addEventListener("change", () => { tocado = true; });
+  $("h-municipio").onchange = () => { $("h-otro").hidden = $("h-municipio").value !== "otro"; pistas(); };
+  $("h-altitud").oninput = pistas;
+  $("h-empresa").onchange = () => { llenarMesesHogar(); pistas(); };
+  llenarMesesHogar(); pistas();
+  $("h-go").disabled = false; $("h-go").textContent = "Calcular";
+}
+
+function llenarMesesHogar() {
+  const e = lugar().empresa, lista = MESES[e];
+  $("h-mes").innerHTML = lista.slice().reverse().map(m => `<option value="${m}">${nombreMes(m)}</option>`).join("");
+}
+
+// Pistas que dependen del clima y de las personas: horas por defecto y aparatos típicos.
+function pistas() {
+  if (!CAT) return;
+  const c = clima(), l = lugar(), p = personas();
+  if ($("h-mes").dataset.emp !== l.empresa) { $("h-mes").dataset.emp = l.empresa; llenarMesesHogar(); }
+  $("h-clima").textContent = l.otro ? (l.altitud == null ? "Escribe la altitud para saber el clima y el subsidio." : `Clima ${CAT.climas[c].toLowerCase()}.`)
+    : `${l.nombre}: ${l.empresa === "enel" ? "Enel" : "EPM"}, ${fmt(l.altitud, 0)} m, clima ${CAT.climas[c].split(" (")[0].toLowerCase()}. Subsidio hasta ${l.altitud < 1000 ? 173 : 130} kWh en estratos 1 a 3.`;
+  for (const a of CAT.aparatos) {
+    const caja = document.querySelector(`.ap[data-id="${a.id}"]`); if (!caja) continue;
+    const ph = (k, v) => { const i = caja.querySelector(`[data-ph="${k}"]`); if (i) i.placeholder = fmt(v); };
+    ph("hd", valorClima(a.horas_dia, c)); ph("hpm", valorClima(a.horas_persona_mes, c)); ph("hhm", valorClima(a.horas_hogar_mes, c));
+    ph("personas", p); ph("mitad", Math.max(1, Math.floor(p / 2))); ph("bombillos", 6);
+  }
+  if (!tocado) {
+    const marcar = (id, si) => { const i = document.querySelector(`.ap[data-id="${id}"] > label input`); if (i) i.checked = si; };
+    marcar("ducha", c === "frio"); marcar("ventilador", c === "calido");
+  }
+}
+
+function otroAparato() {
+  const d = document.createElement("div"); d.className = "cobro"; d.style.gridTemplateColumns = "1fr 90px 90px 36px";
+  d.innerHTML = `<input aria-label="Qué aparato" placeholder="Ej.: consola" maxlength="40"><input aria-label="Potencia en W" inputmode="decimal" placeholder="W"><input aria-label="Horas al día" inputmode="decimal" placeholder="h/día"><button type="button" aria-label="Quitar">✕</button>`;
+  d.querySelector("button").onclick = () => d.remove();
+  $("h-otros").appendChild(d);
+}
+$("h-agregar").onclick = otroAparato;
+
+function leerHogar() {
+  const l = lugar();
+  const p = { estrato: +document.querySelector("[name=h-estrato]:checked").value, personas: personas(), mes: $("h-mes").value, aparatos: [] };
+  if (l.otro) { if (l.altitud == null || Number.isNaN(l.altitud)) return { error: "Escribe la altitud de tu municipio en metros." }; p.empresa = l.empresa; p.altitud_m = l.altitud; }
+  else p.municipio = $("h-municipio").value;
+  for (const caja of document.querySelectorAll("#h-aparatos .ap")) {
+    if (!caja.querySelector(":scope > label input").checked) continue;
+    const a = { id: caja.dataset.id };
+    for (const el of caja.querySelectorAll("[data-k]")) {
+      const k = el.dataset.k;
+      if (el.tagName === "SELECT") { a[k] = el.value; continue; }
+      const n = numeroTexto(el.value);
+      if (Number.isNaN(n)) return { error: `No entiendo un número en «${caja.querySelector("label").textContent.trim()}».` };
+      if (n === null) continue;
+      if (k === "minutos") a.horas_persona_mes = n * 30 / 60; else a[k] = n;
+    }
+    if (a.cantidad == null && caja.dataset.id === "bombillos") a.cantidad = 6;
+    p.aparatos.push(a);
+  }
+  for (const d of document.querySelectorAll("#h-otros .cobro")) {
+    const [nom, w, h] = d.querySelectorAll("input");
+    const W = numeroTexto(w.value), H = numeroTexto(h.value);
+    if (W == null && H == null) continue;
+    if (!Number.isFinite(W) || !Number.isFinite(H)) return { error: "Para cada aparato extra escribe la potencia en W y las horas al día." };
+    p.aparatos.push({ id: "otro", descripcion: nom.value.trim() || "Otro aparato", potencia_w: W, horas_dia: H });
+  }
+  if (!p.aparatos.length) return { error: "Marca al menos un aparato." };
+  const fk = numeroTexto($("h-factura").value);
+  if (Number.isNaN(fk)) return { error: "No entiendo el consumo de la factura." };
+  if (fk != null) p.consumo_factura_kwh = fk;
+  return p;
+}
+
+function pintarHogar(r) {
+  const res = $("h-res");
+  if (r.error) { res.innerHTML = `<div class="card"><h2>No pude calcularlo</h2><p style="margin-top:8px">${esc(r.error)}</p></div>`; return; }
+  const h = r.hogar, max = Math.max(...r.por_aparato.map(f => f.kwh_mes), 1);
+  const comp = r.comparacion_factura;
+  const clase = comp ? ({ mas_de_lo_esperado: "revisar", menos_de_lo_esperado: "", en_rango: "cuadra" })[comp.estado] : "";
+  const etq = comp ? ({ mas_de_lo_esperado: "Tu factura marca más", menos_de_lo_esperado: "Tu factura marca menos", en_rango: "Tu consumo es razonable" })[comp.estado] : "Estimación";
+  res.innerHTML = `
+    <div class="card veredicto ${clase}">
+      <div class="etq">${esc(etq)}</div>
+      <h2>${comp ? esc(comp.mensaje) : `Tu casa debería gastar entre ${fmt(r.rango_kwh[0], 0)} y ${fmt(r.rango_kwh[1], 0)} kWh al mes.`}</h2>
+      <div class="cifras">
+        <div><b>${fmt(r.consumo_estimado_kwh, 0)} kWh</b><small>al mes, estimado (${fmt(r.rango_kwh[0], 0)} a ${fmt(r.rango_kwh[1], 0)})</small></div>
+        <div><b>${cop(r.energia_estimada_cop)}</b><small>de energía con la tarifa de ${esc(nombreMes(r.mes_tarifa).toLowerCase())}</small></div>
+        <div><b>${fmt(r.por_persona_kwh, 0)} kWh</b><small>por persona</small></div>
+      </div>
+      <p class="nota" style="margin-top:12px">${esc(h.municipio || "Otro municipio")} · ${esc(h.empresa)} · estrato ${h.estrato} · ${h.personas} persona${h.personas === 1 ? "" : "s"} · ${esc(h.clima.toLowerCase())}${r.nota_subsidio ? " · " + esc(r.nota_subsidio) : ""}</p>
+    </div>
+    <div class="cols">
+      <div class="card"><h2>Qué gasta más</h2><div class="barras">
+        ${r.por_aparato.map(f => `<div class="barra" title="${esc(f.como_se_calcula)}"><span>${esc(f.aparato)}</span><div class="b" style="width:${(100 * f.kwh_mes / max).toFixed(1)}%"></div><small>${fmt(f.kwh_mes)} kWh · ${cop(f.cop_mes_aprox)}</small></div>`).join("")}
+      </div>
+      <details style="margin-top:12px"><summary>Cómo calculé cada uno</summary><ul class="fuentes">${r.por_aparato.map(f => `<li><b>${esc(f.aparato)}:</b> ${esc(f.como_se_calcula)}. ${esc(f.fuente)}${f.fuente_url ? ` (<a href="${esc(f.fuente_url)}" target="_blank" rel="noopener">ver</a>)` : ""}.</li>`).join("")}</ul></details>
+      </div>
+      <div>
+        ${r.ahorros.length ? `<div class="card"><h2>Lo que más te ahorra</h2>${r.ahorros.map(a => `<div class="otro"><div class="fila"><span>${esc(a.idea)}</span><span>${cop(a.cop_mes)} al mes</span></div><p>${fmt(a.kwh_mes)} kWh menos al mes, con tu tarifa.</p></div>`).join("")}</div>` : ""}
+        <div class="card" style="margin-top:${r.ahorros.length ? 16 : 0}px"><h2>Compártelo</h2><p class="nota" style="margin-top:6px">El texto no lleva tu municipio, tu estrato ni tu cuenta.</p>
+          <div class="enviar"><a class="btn wa" id="h-wa" target="_blank" rel="noopener">Compartir por WhatsApp</a><button type="button" class="btn" id="h-copiar">Copiar texto</button></div>
+          <p class="nota" style="margin-top:12px">¿Ya tienes la factura? <button type="button" class="btn" id="h-a-revisar" style="min-height:36px">Revisarla</button></p></div>
+      </div>
+    </div>
+    <p class="nota aviso">${esc(r.aviso)}</p>`;
+  $("h-wa").href = "https://wa.me/?text=" + encodeURIComponent(r.texto_para_compartir);
+  $("h-copiar").onclick = async () => { try { await navigator.clipboard.writeText(r.texto_para_compartir); $("h-copiar").textContent = "¡Copiado!"; } catch {} };
+  $("h-a-revisar").onclick = () => { modo("revisar"); $("empresa-" + (h.empresa.startsWith("Enel") ? "enel" : "epm")).checked = true; llenarMeses();
+    document.querySelector(`[name=estrato][value="${h.estrato}"]`).checked = true; camposEstrato(); window.scrollTo(0, 0); };
+  if (window.matchMedia && window.matchMedia("(max-width:900px)").matches && res.scrollIntoView) res.scrollIntoView();
+}
+
+$("fh").addEventListener("submit", ev => {
+  ev.preventDefault();
+  if (!estimar) return;
+  const p = leerHogar();
+  if (p.error) { pintarHogar(p); return; }
+  try { pintarHogar(JSON.parse(estimar(JSON.stringify(p)))); }
+  catch (e) { pintarHogar({ error: "Algo falló en la calculadora: " + String(e.message || e).split("\n").slice(-2).join(" ") }); }
+});
 
 $("f").addEventListener("submit", ev => {
   ev.preventDefault();

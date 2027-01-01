@@ -34,6 +34,18 @@ Claude: La energía está bien cobrada: las lecturas dan los 188 kWh, la tarifa 
 
 Antes de marcar una posible diferencia busca explicaciones inocentes: subsistencia prorrateada por días, subsidio o contribución que ya venían en el valor, municipio bajo 1.000 m, un factor del medidor, el redondeo de la meta y, si le pasas la tarifa por kWh, la de un mes vecino. Si no tiene el pliego del mes, lo dice y solo revisa que las cuentas cuadren entre sí. Una «alerta» es una diferencia para preguntarle a la empresa, no la prueba de un error.
 
+### ¿Cuánto debería gastar mi casa?
+
+La demo y la herramienta `estimar_consumo_hogar` calculan cuántos kWh al mes debería gastar una casa según el municipio, el estrato, cuántas personas viven y qué aparatos tienen, y cuánto costaría esa energía con la tarifa del mes. Si le das el consumo de tu factura, te dice si está en un rango razonable.
+
+- **Municipio:** define la empresa, el clima (frío, templado o cálido) y si el subsidio llega a 130 o a 173 kWh. Trae 26 municipios de Cundinamarca y Antioquia; para otro, pides la empresa y la altitud.
+- **Nevera:** consumo por tamaño, edad y clima de las tablas 19 y 21 del estudio de [UPME y BID de 2025](https://docs.upme.gov.co/Documents/Coop_internacional/Climatizacion_refrigeracion_Colombia_2025/2/Volumen_2.pdf).
+- **Ducha, plancha, televisor, microondas, licuadora, calentador y aire:** horas de uso por persona o por hogar y por ciudad del estudio de [UPME y Universidad Nacional](https://docs.upme.gov.co/DemandayEficiencia/Doc_Hemeroteca/Consumo_Final_Energia_UN_2006.pdf).
+- **Bombillos, televisores LED y lavadora:** [balance de energía útil de la UPME](https://www1.upme.gov.co/DemandayEficiencia/Documents/Balance_energia_util/BEU-Residencial.pdf).
+- **Computador, router, freidora, secadora y otros:** valor de placa típico, marcado como tal para que lo cambies por el de tu equipo.
+
+Cada aparato devuelve su fórmula y su fuente. Es una estimación con un margen aproximado de ±20 %: sirve para saber si un consumo es razonable y qué te ahorra más (LED, nevera eficiente, duchas más cortas), no para reclamar.
+
 ### Privacidad
 
 - La herramienta **solo recibe números y conceptos de cobro**. No tiene campos para nombre, dirección, cédula ni número de cuenta; si alguien los pasa de más, los ignora.
@@ -47,6 +59,8 @@ Antes de marcar una posible diferencia busca explicaciones inocentes: subsistenc
 |---|---|
 | `revisar_factura` | Revisa una factura: veredicto, hallazgos, a dónde va cada peso, ahorro y borrador de reclamo. |
 | `calcular_energia` | Cuánto debería costar un consumo según el pliego, p. ej. "¿cuánto pagaría con 150 kWh?". |
+| `estimar_consumo_hogar` | Cuántos kWh debería gastar una casa según municipio, estrato, personas y aparatos, cuánto costaría y qué ahorra más. |
+| `ver_aparatos_y_municipios` | Los aparatos que sabe calcular, con sus supuestos y fuentes, y los municipios con empresa, altitud y clima. |
 | `ver_tarifas` | Tarifas por kWh de un mes, por estrato y propiedad de las redes, con el enlace al PDF oficial. |
 | `ver_factura_de_prueba` | Tres facturas inventadas para probar sin usar una real. |
 
@@ -108,6 +122,8 @@ Se buscan pliegos de más meses y de otras empresas (Air-e, Afinia, Celsia, EMCA
 - the subsidy on the first 130 kWh for tiers 1–3 (173 kWh below 1,000 m altitude) and the 20 % contribution for tiers 5–6,
 - the surcharge of the 2026 consumption-goal programme (CREG Resolution 101 120 of 2026: 30 % or 50 % on the kWh above 110 % of the household goal),
 - non-electricity charges billed alongside (insurance, assistance plans, credit instalments), annualised.
+
+It also estimates what a household *should* use: given the town (which sets the utility, climate band and subsidised block), tier, number of people and appliances, it returns kWh per month per appliance, the expected cost at the month's tariff and the biggest savings. Appliance figures come from UPME studies (fridges by size, age and climate from UPME–IDB 2025; hours of use by city from UPME–Universidad Nacional; lighting, TVs and washers from UPME's useful-energy balance) or typical nameplate values, each labelled with its source. It is an estimate with a rough ±20 % margin, not grounds for a complaint.
 
 It explains where each peso goes (generation, transmission, distribution, retail, losses, constraints) and drafts a first-person complaint when it finds a likely error. Before raising an alert it tests innocent explanations (neighbouring month's tariff, day-prorated subsistence, subsidy already netted, low-altitude town, meter factor).
 

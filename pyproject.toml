@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "isnos-mcp-factura-luz"
-version = "0.1.0"
+version = "0.2.0"
 description = "MCP server that checks Colombian electricity bills (Enel, EPM) against the published regulated tariffs. Unofficial, non-commercial, no personal data."
 readme = "README.md"
 license = "MIT"

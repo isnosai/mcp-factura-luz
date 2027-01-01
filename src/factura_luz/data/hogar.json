@@ -1,0 +1,137 @@
+{
+  "aviso": "Estimación con consumos promedio de estudios de la UPME y valores de placa típicos. Tu casa puede gastar distinto: la cifra sirve para saber si tu factura está en el rango razonable, no para reclamar. Para reclamar, usa el revisor con los datos de la factura.",
+  "fuentes": {
+    "upme_bid_2025": {
+      "nombre": "UPME y BID, Climatización y refrigeración en Colombia, Volumen 2 (2025), tablas 19 y 21",
+      "url": "https://docs.upme.gov.co/Documents/Coop_internacional/Climatizacion_refrigeracion_Colombia_2025/2/Volumen_2.pdf"
+    },
+    "upme_un_2006": {
+      "nombre": "UPME y Universidad Nacional, Determinación del consumo final de energía en los sectores residencial urbano y comercial (2006), tablas 1-5, 1-6 y 1-14",
+      "url": "https://docs.upme.gov.co/DemandayEficiencia/Doc_Hemeroteca/Consumo_Final_Energia_UN_2006.pdf"
+    },
+    "upme_beu": {
+      "nombre": "UPME, Primer balance de energía útil, sector residencial (hogar promedio de 157 kWh al mes, iluminación, televisores y lavadoras)",
+      "url": "https://www1.upme.gov.co/DemandayEficiencia/Documents/Balance_energia_util/BEU-Residencial.pdf"
+    },
+    "alcaldia_bogota_2026": {
+      "nombre": "Alcaldía de Bogotá, electrodomésticos y ahorro de energía (diciembre de 2026): bombillo LED de 10 W y carro eléctrico de 15 a 20 kWh por 100 km",
+      "url": "https://bogota.gov.co/mi-ciudad/habitat/2026-12/estos-son-los-electrodomesticos-que-debes-usar-menos-en-la-noche"
+    },
+    "placa": {
+      "nombre": "Valor de placa típico de equipos que se venden en Colombia; no hay un dato oficial. Cámbialo por el de la etiqueta de tu aparato.",
+      "url": null
+    }
+  },
+  "promedio_nacional_kwh_mes": 157,
+  "climas": {
+    "frio": "Frío (2.000 m o más)",
+    "templado": "Templado (1.000 a 2.000 m)",
+    "calido": "Cálido (menos de 1.000 m)"
+  },
+  "municipios": {
+    "aviso": "Altitud aproximada de la cabecera municipal. Si vives en zona rural lejos de la cabecera, tu altitud puede ser otra.",
+    "lista": [
+      {"id": "bogota", "nombre": "Bogotá", "empresa": "enel", "altitud_m": 2640},
+      {"id": "soacha", "nombre": "Soacha", "empresa": "enel", "altitud_m": 2565},
+      {"id": "chia", "nombre": "Chía", "empresa": "enel", "altitud_m": 2564},
+      {"id": "cajica", "nombre": "Cajicá", "empresa": "enel", "altitud_m": 2558},
+      {"id": "zipaquira", "nombre": "Zipaquirá", "empresa": "enel", "altitud_m": 2650},
+      {"id": "funza", "nombre": "Funza", "empresa": "enel", "altitud_m": 2548},
+      {"id": "mosquera", "nombre": "Mosquera", "empresa": "enel", "altitud_m": 2516},
+      {"id": "madrid", "nombre": "Madrid (Cundinamarca)", "empresa": "enel", "altitud_m": 2554},
+      {"id": "facatativa", "nombre": "Facatativá", "empresa": "enel", "altitud_m": 2586},
+      {"id": "fusagasuga", "nombre": "Fusagasugá", "empresa": "enel", "altitud_m": 1728},
+      {"id": "la-mesa", "nombre": "La Mesa", "empresa": "enel", "altitud_m": 1200},
+      {"id": "villeta", "nombre": "Villeta", "empresa": "enel", "altitud_m": 842},
+      {"id": "anapoima", "nombre": "Anapoima", "empresa": "enel", "altitud_m": 710},
+      {"id": "girardot", "nombre": "Girardot", "empresa": "enel", "altitud_m": 289},
+      {"id": "medellin", "nombre": "Medellín", "empresa": "epm", "altitud_m": 1495},
+      {"id": "bello", "nombre": "Bello", "empresa": "epm", "altitud_m": 1450},
+      {"id": "itagui", "nombre": "Itagüí", "empresa": "epm", "altitud_m": 1550},
+      {"id": "envigado", "nombre": "Envigado", "empresa": "epm", "altitud_m": 1575},
+      {"id": "sabaneta", "nombre": "Sabaneta", "empresa": "epm", "altitud_m": 1550},
+      {"id": "rionegro", "nombre": "Rionegro", "empresa": "epm", "altitud_m": 2125},
+      {"id": "la-ceja", "nombre": "La Ceja", "empresa": "epm", "altitud_m": 2200},
+      {"id": "santa-fe-de-antioquia", "nombre": "Santa Fe de Antioquia", "empresa": "epm", "altitud_m": 550},
+      {"id": "puerto-berrio", "nombre": "Puerto Berrío", "empresa": "epm", "altitud_m": 125},
+      {"id": "caucasia", "nombre": "Caucasia", "empresa": "epm", "altitud_m": 50},
+      {"id": "apartado", "nombre": "Apartadó", "empresa": "epm", "altitud_m": 25},
+      {"id": "turbo", "nombre": "Turbo", "empresa": "epm", "altitud_m": 2}
+    ]
+  },
+  "nevera": {
+    "fuente": "upme_bid_2025",
+    "nueva_kwh_mes": {
+      "pequena": {"frio": 19.8, "templado": 21.8, "calido": 23.8},
+      "mediana": {"frio": 32.1, "templado": 35.3, "calido": 38.5},
+      "grande": {"frio": 53.7, "templado": 59.1, "calido": 64.4}
+    },
+    "antigua_kwh_mes": {
+      "menos_de_1": {"pequena": 50, "mediana": 68, "grande": 87},
+      "1_a_5": {"pequena": 56, "mediana": 75, "grande": 96},
+      "6_a_10": {"pequena": 61, "mediana": 82, "grande": 106},
+      "11_a_15": {"pequena": 67, "mediana": 90, "grande": 115},
+      "16_a_20": {"pequena": 72, "mediana": 97, "grande": 124},
+      "mas_de_20": {"pequena": 79, "mediana": 106, "grande": 137}
+    },
+    "edades": {
+      "eficiente": "Nueva con etiqueta de eficiencia (A o B)",
+      "menos_de_1": "Menos de 1 año, sin etiqueta eficiente",
+      "1_a_5": "De 1 a 5 años",
+      "6_a_10": "De 6 a 10 años",
+      "11_a_15": "De 11 a 15 años",
+      "16_a_20": "De 16 a 20 años",
+      "mas_de_20": "Más de 20 años"
+    },
+    "tamanos": {"pequena": "Pequeña (menos de 250 litros)", "mediana": "Mediana (250 a 400 litros)", "grande": "Grande o de dos puertas (más de 400 litros)"}
+  },
+  "aparatos": [
+    {"id": "ducha", "nombre": "Ducha eléctrica", "grupo": "Agua caliente", "calculo": "horas_persona_mes",
+     "potencia_w": 3750, "horas_persona_mes": {"frio": 3.4, "templado": 3.4, "calido": 3.4},
+     "fuente": "upme_un_2006", "nota": "3,75 kW y 3,4 horas al mes por persona (unos 7 minutos al día)."},
+    {"id": "calentador", "nombre": "Calentador eléctrico de tanque", "grupo": "Agua caliente", "calculo": "horas_dia",
+     "potencia_w": 1500, "horas_dia": 1.7, "fuente": "upme_un_2006", "fuente_potencia": "placa",
+     "nota": "1,7 horas al día de uso según la UPME; la potencia es típica, revisa la placa."},
+    {"id": "lavadora", "nombre": "Lavadora", "grupo": "Ropa", "calculo": "cargas",
+     "kwh_por_kg": 0.045, "kg_por_carga": 8, "fuente": "upme_beu",
+     "nota": "0,045 kWh por kilo de ropa y ciclo (lavado en frío). Por defecto, una carga a la semana por persona."},
+    {"id": "secadora", "nombre": "Secadora de ropa", "grupo": "Ropa", "calculo": "horas_carga",
+     "potencia_w": 2500, "horas_por_carga": 1, "fuente": "placa", "nota": "Potencia típica y una hora por carga."},
+    {"id": "plancha", "nombre": "Plancha", "grupo": "Ropa", "calculo": "horas_persona_mes",
+     "potencia_w": 1000, "horas_persona_mes": {"frio": 2.7, "templado": 2.4, "calido": 2.2}, "fuente": "upme_un_2006",
+     "nota": "1.000 W; entre 2,2 y 2,7 horas al mes por persona según la ciudad."},
+    {"id": "bombillos", "nombre": "Bombillos", "grupo": "Iluminación", "calculo": "bombillos",
+     "tipos_w": {"led": 10, "ahorrador": 20, "incandescente": 60}, "horas_dia": 4, "fuente": "upme_beu", "fuente_potencia": "alcaldia_bogota_2026",
+     "nota": "La UPME cuenta 5,4 puntos de luz por hogar, prendidos 4 horas al día. LED de 10 W frente a incandescente de 60 W."},
+    {"id": "televisor", "nombre": "Televisor", "grupo": "Entretenimiento", "calculo": "horas_dia",
+     "potencia_w": 45, "horas_dia": {"frio": 5.6, "templado": 5.7, "calido": 7.9}, "fuente": "upme_un_2006", "fuente_potencia": "upme_beu",
+     "nota": "LED de 45 W (UPME); entre 5,6 y 7,9 horas al día según la ciudad."},
+    {"id": "computador", "nombre": "Computador portátil", "grupo": "Trabajo y estudio", "calculo": "horas_dia",
+     "potencia_w": 45, "horas_dia": 6, "fuente": "placa", "nota": "Cargador típico de 45 W; cuenta las horas que de verdad está prendido."},
+    {"id": "escritorio", "nombre": "Computador de escritorio con monitor", "grupo": "Trabajo y estudio", "calculo": "horas_dia",
+     "potencia_w": 150, "horas_dia": 6, "fuente": "placa", "nota": "Típico de 150 W con monitor; uno para juegos gasta más."},
+    {"id": "router", "nombre": "Módem o router de internet", "grupo": "Trabajo y estudio", "calculo": "horas_dia",
+     "potencia_w": 10, "horas_dia": 24, "fuente": "placa", "nota": "Prendido todo el día."},
+    {"id": "microondas", "nombre": "Horno microondas", "grupo": "Cocina", "calculo": "horas_hogar_mes",
+     "potencia_w": 1200, "horas_hogar_mes": {"frio": 6.2, "templado": 6.4, "calido": 4.2}, "fuente": "upme_un_2006", "fuente_potencia": "placa",
+     "nota": "Entre 4,2 y 6,4 horas al mes por hogar (UPME); potencia típica."},
+    {"id": "licuadora", "nombre": "Licuadora", "grupo": "Cocina", "calculo": "horas_hogar_mes",
+     "potencia_w": 300, "horas_hogar_mes": {"frio": 2.6, "templado": 2.3, "calido": 4.6}, "fuente": "upme_un_2006",
+     "nota": "300 W; entre 2,3 y 4,6 horas al mes por hogar."},
+    {"id": "estufa", "nombre": "Estufa eléctrica (por puesto)", "grupo": "Cocina", "calculo": "horas_dia",
+     "potencia_w": 1500, "horas_dia": 1, "fuente": "placa",
+     "nota": "Solo si cocinas con electricidad (3 % de los hogares según la UPME). Pon una por cada puesto que usas."},
+    {"id": "airfryer", "nombre": "Freidora de aire u horno eléctrico", "grupo": "Cocina", "calculo": "horas_dia",
+     "potencia_w": 1500, "horas_dia": 0.3, "fuente": "placa", "nota": "Potencia típica y unos 20 minutos al día."},
+    {"id": "ventilador", "nombre": "Ventilador", "grupo": "Clima", "calculo": "horas_dia",
+     "potencia_w": 89, "horas_dia": {"frio": 0, "templado": 2, "calido": 8}, "fuente": "upme_un_2006",
+     "nota": "89 W medidos en campo (UPME); las horas son un supuesto, ajústalas."},
+    {"id": "aire", "nombre": "Aire acondicionado (12.000 BTU)", "grupo": "Clima", "calculo": "horas_dia",
+     "potencia_w": 1100, "horas_dia": 4.4, "fuente": "upme_un_2006", "fuente_potencia": "placa",
+     "nota": "4,4 horas al día (UPME); 1.100 W es típico de un equipo inverter de 12.000 BTU, uno viejo gasta más."},
+    {"id": "secador", "nombre": "Secador de pelo", "grupo": "Otros", "calculo": "horas_dia",
+     "potencia_w": 1500, "horas_dia": 0.15, "fuente": "placa", "nota": "Potencia típica y unos 10 minutos al día."},
+    {"id": "carro", "nombre": "Carro eléctrico cargado en casa", "grupo": "Otros", "calculo": "km",
+     "kwh_100km": 17.5, "km_mes": 800, "fuente": "alcaldia_bogota_2026", "nota": "Entre 15 y 20 kWh por cada 100 km; usé 17,5."}
+  ]
+}

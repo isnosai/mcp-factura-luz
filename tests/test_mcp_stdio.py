@@ -30,7 +30,7 @@ async def _sesion():
         async with ClientSession(r, w) as s:
             await s.initialize()
             herramientas = {t.name: t for t in (await s.list_tools()).tools}
-            assert {"revisar_factura", "calcular_energia", "ver_tarifas", "ver_factura_de_prueba"} <= set(herramientas)
+            assert {"revisar_factura", "calcular_energia", "ver_tarifas", "ver_factura_de_prueba", "estimar_consumo_hogar", "ver_aparatos_y_municipios"} <= set(herramientas)
             for t in herramientas.values():
                 assert _attr(t.annotations, "readOnlyHint", "read_only_hint") is True
             esquema = json.dumps(_attr(herramientas["revisar_factura"], "inputSchema", "input_schema"))
@@ -50,6 +50,14 @@ async def _sesion():
 
             calc = _datos(await s.call_tool("calcular_energia", {"empresa": "enel", "mes": "2026-08", "estrato": 4, "consumo_kwh": 100}))
             assert calc["energia_cop"] == round(100 * 863.6052)
+
+            est = _datos(await s.call_tool("estimar_consumo_hogar", {
+                "estrato": 3, "personas": 4, "municipio": "Bogotá", "consumo_factura_kwh": 188,
+                "aparatos": [{"id": "nevera", "tamano": "mediana", "edad": "eficiente"}, {"id": "ducha"}, {"id": "bombillos", "cantidad": 8}]}))
+            assert est["hogar"]["empresa"] == "Enel Colombia" and est["consumo_estimado_kwh"] == round(32.1 + 51 + 9.6, 1)
+            assert est["comparacion_factura"]["estado"] == "mas_de_lo_esperado"
+            cat = _datos(await s.call_tool("ver_aparatos_y_municipios", {}))
+            assert any(m["id"] == "girardot" and m["bajo_1000_msnm"] for m in cat["municipios"])
 
             malo = await s.call_tool("calcular_energia", {"empresa": "enel", "mes": "2019-01", "estrato": 4, "consumo_kwh": 100})
             assert _attr(malo, "isError", "is_error")
