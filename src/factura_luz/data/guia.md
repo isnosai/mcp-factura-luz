@@ -10,7 +10,9 @@ Para revisarla solo hacen falta números. **No hace falta tu nombre, dirección,
 | Consumo (kWh) | "Consumo" o "Energía activa" | Lo que te cobran |
 | Tarifa o costo unitario ($/kWh) | Cerca del consumo | Se compara con el pliego del mes |
 | Subsidio o contribución | Líneas aparte | Estratos 1 a 3 reciben subsidio en los primeros 130 kWh (173 bajo 1.000 m); 5 y 6 pagan 20 % más |
-| Meta de consumo | Desde septiembre de 2026 | Si pasas del 110 % de tu meta hay recargo: 30 % en estratos 1 a 3 y 50 % en 4 a 6, solo sobre lo que pasa |
+| Meta de consumo | Desde septiembre de 2026 | Si pasas del 110 % de tu meta hay recargo: 30 % en estratos 1 a 3 y 50 % en 4 a 6, solo sobre lo que pasa. En estratos 1 a 3 la meta no puede ser menor a 4,33 kWh/día (5,77 bajo 1.000 m). Si consumes menos del 90 %, puede llegar un saldo a favor en la factura siguiente |
+| Aseo | En otro color (en Enel, azul) | Lo cobra el operador de aseo; la empresa de luz solo lo recauda. En 2026 varias localidades de Bogotá lo pasaron del recibo del agua al de la luz: que no salga en los dos por el mismo periodo |
+| Alumbrado público | Con los otros cobros | En Bogotá no va en la factura de luz: desde 2027 va en el predial. En otros municipios puede venir como impuesto municipal |
 | Otros cobros | Lista de conceptos | Seguros, asistencias, créditos o suscripciones no son energía y se pueden quitar si no los pediste |
 
 ## Las partes de la tarifa (costo unitario, CU)

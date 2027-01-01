@@ -295,3 +295,11 @@ def test_consumo_alto_no_parece_error_de_cobro(revisor):
 def test_programa_meta_despues_del_fin_estimado(revisor):
     r = revisor.revisar(empresa="epm", estrato=4, mes_tarifa="2027-04", dias_facturados=30, consumo_kwh=150, meta_kwh_dia=5)
     assert any("salvo prórroga" in h["mensaje"] for h in r["hallazgos"])
+
+
+def test_aseo_y_alumbrado_tienen_explicacion_propia():
+    from factura_luz.revisor import explicar_cobro
+    assert "operador" in explicar_cobro("Aseo LIME", "otro_servicio")
+    assert "predial" in explicar_cobro("Impuesto alumbrado público", "impuesto")
+    assert explicar_cobro("Acueducto", "otro_servicio").startswith("Es otro servicio")
+    assert explicar_cobro("Aseorama", "desconocido").startswith("No reconozco")

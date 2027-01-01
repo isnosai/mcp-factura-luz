@@ -50,6 +50,26 @@ _EXPLICACION_COBRO = {
     "desconocido": "No reconozco este cobro. Pregunta a la empresa qué es.",
 }
 
+# Cobros con explicación propia, por palabra del concepto (sin tildes, en minúsculas).
+_EXPLICACION_ESPECIAL: list[tuple[list[str], str]] = [
+    (["aseo", "basura", "recoleccion", "barrido"],
+     "Es el aseo del operador de tu zona; la empresa de energía solo lo recauda, así que los reclamos van al operador. "
+     "En 2026 varias localidades de Bogotá pasaron el aseo del recibo del agua al de la luz, ahora mensual: revisa que no te "
+     "cobren el mismo periodo en los dos recibos. Según la CRA, el aumento por la nueva fórmula del aseo se aplazó al 1 de julio de 2027."),
+    (["alumbrado"],
+     "En Bogotá el alumbrado público no va en la factura de luz: desde 2027 se paga una vez al año con el predial, y solo estratos "
+     "4 a 6 y predios muy costosos. Si vives en Bogotá y te lo cobran aquí, pregunta qué es. En otros municipios sí puede venir "
+     "en la factura de luz como impuesto municipal."),
+]
+
+
+def explicar_cobro(concepto: str, tipo: str) -> str:
+    c = " " + re.sub(r"[^a-z0-9]+", " ", sin_tildes(concepto).lower()) + " "
+    for palabras, texto in _EXPLICACION_ESPECIAL:
+        if any(f" {p} " in c for p in palabras):
+            return texto
+    return _EXPLICACION_COBRO[tipo]
+
 
 def _cop(valor: float) -> str:
     signo = "−" if valor < 0 else ""
@@ -331,7 +351,7 @@ class Revisor:
             concepto = _tapar_datos(str(c.get("concepto", "")))
             valor = float(c.get("valor_cop") or 0)
             tipo = clasificar_cobro(concepto)
-            otros.append({"concepto": concepto, "valor_cop": round(valor), "tipo": tipo, "que_hacer": _EXPLICACION_COBRO[tipo]})
+            otros.append({"concepto": concepto, "valor_cop": round(valor), "tipo": tipo, "que_hacer": explicar_cobro(concepto, tipo)})
         adicionales = sum(o["valor_cop"] for o in otros if o["tipo"] == "producto_adicional" and o["valor_cop"] > 0)
         if adicionales:
             nombres = ", ".join(o["concepto"] for o in otros if o["tipo"] == "producto_adicional" and o["valor_cop"] > 0)
@@ -490,8 +510,9 @@ class Revisor:
                      reclamo=f"Se factura un recargo de {_cop(recargo)} por la meta de consumo, pero mi consumo ({_n(kwh)} kWh) "
                              f"no supera el 110 % de mi meta ({_n(umbral, 0)} kWh).")
         elif kwh < pm["banda_neutra"][0] * meta:
-            hallazgo(INFO, "meta", f"Consumiste menos del 90 % de tu meta ({_n(meta, 0)} kWh). Ese ahorro puede darte un incentivo, "
-                     "que se reparte de lo que se recoge en recargos.")
+            hallazgo(INFO, "meta", f"Consumiste menos del 90 % de tu meta ({_n(meta, 0)} kWh). Ese ahorro puede darte un incentivo: "
+                     "según la guía del programa que publicó Enel, llega como saldo a favor en la factura siguiente y sale de lo que se "
+                     "recoge en recargos, así que su valor no se puede saber antes.")
         return esperado
 
     # ------------------------------------------------------------------ salida
