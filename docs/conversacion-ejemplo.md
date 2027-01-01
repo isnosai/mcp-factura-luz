@@ -6,13 +6,13 @@ Así se ve el MCP dentro de Claude. Las respuestas de Claude son un ejemplo de r
 
 **Tú:** *(adjunta la foto de su factura de Enel, con el nombre y la dirección tapados)* ¿Me están cobrando bien la luz?
 
-> 🔧 `revisar_factura(empresa="enel", estrato=3, mes_tarifa="2026-08", periodo_desde="2026-07-10", periodo_hasta="2026-08-09", lectura_anterior=10230, lectura_actual=10418, consumo_kwh=188, tarifa_kwh=863.6052, valor_energia_cop=162358, subsidio_cop=16840, consumo_promedio_kwh=181, otros_cobros=[{"concepto": "Seguro hogar protegido", "valor_cop": 12900}, {"concepto": "Asistencia eléctrica 24 horas", "valor_cop": 8500}], total_a_pagar_cop=166918)`
+> 🔧 `revisar_factura(empresa="enel", estrato=3, mes_tarifa="2026-12", periodo_desde="2026-11-10", periodo_hasta="2026-12-10", lectura_anterior=10230, lectura_actual=10418, consumo_kwh=188, tarifa_kwh=1064.7513, valor_energia_cop=200173, subsidio_cop=20763, meta_kwh_dia=6.4, consumo_promedio_kwh=181, otros_cobros=[{"concepto": "Seguro hogar protegido", "valor_cop": 12900}, {"concepto": "Asistencia eléctrica 24 horas", "valor_cop": 8500}], total_a_pagar_cop=200810)`
 
-**Claude:** La energía está bien cobrada: las lecturas dan los 188 kWh que te cobran, la tarifa es la del pliego de agosto de Enel para estrato 3 y te descontaron el subsidio de los primeros 130 kWh.
+**Claude:** La energía está bien cobrada: las lecturas dan los 188 kWh que te cobran, la tarifa es la del pliego de diciembre de Enel para estrato 3 y te descontaron el subsidio de los primeros 130 kWh.
 
 Lo que sí puedes revisar son dos cobros que no son energía: el **seguro hogar protegido** ($12.900) y la **asistencia eléctrica 24 horas** ($8.500). Si se repiten cada mes son **$256.800 al año**. Si no los pediste, puedes pedirle a Enel que los quite.
 
-De cada peso de la tarifa, el 43 % paga la energía que compra Enel y el 32 % las redes de Bogotá. ¿Quieres que te diga cuánto bajaría la factura si consumes menos?
+De cada peso de la tarifa, el 39 % paga la energía que compra Enel, el 27 % las redes de Bogotá y casi el 14 % las restricciones, que eran menos del 1 % en agosto. ¿Quieres que te diga cuánto bajaría la factura si consumes menos?
 
 ---
 

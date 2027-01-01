@@ -19,7 +19,7 @@
 ```
 Tú:     ¿Me están cobrando bien la luz? (foto de la factura, con nombre y dirección tapados)
 Claude: La energía está bien cobrada: las lecturas dan los 188 kWh, la tarifa es la del
-        pliego de agosto para estrato 3 y te descontaron el subsidio.
+        pliego de diciembre para estrato 3 y te descontaron el subsidio.
         Pero pagas $21.400 al mes en un seguro y una asistencia que no son energía:
         $256.800 al año. Si no los pediste, puedes pedir que los quiten.
 ```
@@ -81,17 +81,17 @@ claude mcp add factura-luz -- uvx --from git+https://github.com/isnosai/mcp-fact
 
 ```bash
 uvx --from git+https://github.com/isnosai/mcp-factura-luz factura-luz-demo --ejemplo epm-meta
-uvx --from git+https://github.com/isnosai/mcp-factura-luz factura-luz-demo --empresa enel --estrato 3 --mes 2026-08 --kwh 188 --valor 162358 --subsidio 16840
+uvx --from git+https://github.com/isnosai/mcp-factura-luz factura-luz-demo --empresa enel --estrato 3 --mes 2026-12 --kwh 188 --valor 200173 --subsidio 20763
 ```
 
 ### De dónde salen las tarifas
 
 | Empresa | Mercado | Meses incluidos | Fuente |
 |---|---|---|---|
-| Enel Colombia | Bogotá y Cundinamarca | junio y agosto de 2026 | [Página de tarifas de Enel](https://www.enel.com.co/en/people/energy-rates.html), un PDF por mes |
-| EPM | Antioquia | enero y octubre de 2026 | [Página de tarifas de EPM](https://www.epm.com.co/clientesyusuarios/energia/tarifas-energia/), un PDF por mes |
+| Enel Colombia | Bogotá y Cundinamarca | junio y agosto a diciembre de 2026 | [Página de tarifas de Enel](https://www.enel.com.co/en/people/energy-rates.html), un PDF por mes |
+| EPM | Antioquia | enero y septiembre a diciembre de 2026 | [Página de tarifas de EPM](https://www.epm.com.co/clientesyusuarios/energia/tarifas-energia/), un PDF por mes |
 
-Cada mes está transcrito en `src/factura_luz/data/tarifas.json` con el enlace a su PDF y la fecha en que se transcribió. Las pruebas revisan que cada pliego cuadre por dentro (los componentes suman el costo unitario, estrato 3 es 15 % menos, estratos 5 y 6 son 20 % más), lo que atrapa la mayoría de errores al copiar. Los pliegos son públicos; aun así, si alguna empresa pide que no se usen, se quitan.
+Las dos empresas publican el pliego de cada mes hacia el día 16 a 19. Cada mes está transcrito en `src/factura_luz/data/tarifas.json` con el enlace a su PDF y la fecha en que se transcribió. Las pruebas revisan que cada pliego cuadre por dentro (los componentes suman el costo unitario, estrato 3 es 15 % menos, estratos 5 y 6 son 20 % más), lo que atrapa la mayoría de errores al copiar. Los pliegos son públicos; aun así, si alguna empresa pide que no se usen, se quitan.
 
 ### Contribuir
 

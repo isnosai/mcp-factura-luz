@@ -20,7 +20,7 @@ def test_lecturas_que_no_cuadran(revisor, ejemplos):
     r = revisor.revisar(**ejemplos["enel-lectura"]["factura"])
     assert r["veredicto"] == "alerta"
     assert r["hallazgos"][0]["tipo"] == "lecturas"
-    assert r["posible_cobro_de_mas_cop"] == round(40 * 875.8926)
+    assert r["posible_cobro_de_mas_cop"] == round(40 * 1016.9383)
     assert "[escribe aquí tu número de cuenta]" in r["texto_reclamo"]
 
 
@@ -142,7 +142,7 @@ def test_calcular_energia(revisor):
 
 
 def test_sin_pliego_nunca_dice_bien_cobrada(revisor):
-    r = revisor.revisar(empresa="enel", estrato=4, mes_tarifa="2026-11", consumo_kwh=100, tarifa_kwh=900, valor_energia_cop=90000)
+    r = revisor.revisar(empresa="enel", estrato=4, mes_tarifa="2027-03", consumo_kwh=100, tarifa_kwh=900, valor_energia_cop=90000)
     assert r["veredicto"] == "sin_pliego" and "bien cobrada" not in r["resumen"] and "✅" not in r["texto_para_compartir"]
 
 
@@ -263,9 +263,9 @@ def test_meta_justo_en_el_tope(revisor):
 
 
 def test_meta_sin_pliego_no_es_alerta(revisor):
-    r = revisor.revisar(empresa="enel", estrato=2, mes_tarifa="2026-11", dias_facturados=31, consumo_kwh=215, meta_kwh_dia=5.2, recargo_meta_cop=11000)
+    r = revisor.revisar(empresa="enel", estrato=2, mes_tarifa="2027-01", dias_facturados=31, consumo_kwh=215, meta_kwh_dia=5.2, recargo_meta_cop=11000)
     assert _tipos(r, "alerta") == set()
-    r2 = revisor.revisar(empresa="enel", estrato=2, mes_tarifa="2026-11", dias_facturados=31, consumo_kwh=215, meta_kwh_dia=5.2,
+    r2 = revisor.revisar(empresa="enel", estrato=2, mes_tarifa="2027-01", dias_facturados=31, consumo_kwh=215, meta_kwh_dia=5.2,
                          recargo_meta_cop=11000, tarifa_kwh=510.1405)
     assert _tipos(r2, "alerta") == set() and "estratos 4 a 6" not in str(r2)
 

@@ -46,7 +46,7 @@ async def _sesion():
             assert "987654321" not in texto_extra and "Ana Pérez" not in texto_extra
 
             tar = _datos(await s.call_tool("ver_tarifas", {"empresa": "enel", "estrato": 2}))
-            assert tar["mes"] == "2026-08" and tar["tarifas_kwh"][0]["operador"]["plena"] == 863.6052
+            assert tar["mes"] == "2026-12" and tar["tarifas_kwh"][0]["operador"]["plena"] == 1064.7513
 
             calc = _datos(await s.call_tool("calcular_energia", {"empresa": "enel", "mes": "2026-08", "estrato": 4, "consumo_kwh": 100}))
             assert calc["energia_cop"] == round(100 * 863.6052)

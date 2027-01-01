@@ -1,15 +1,28 @@
 {
   "aviso": "Tarifas transcritas a mano de los PDF públicos que Enel Colombia y EPM publican cada mes. Pueden tener errores de transcripción: la factura y el PDF oficial mandan.",
-  "subsistencia_kwh_mes": {"desde_1000_msnm": 130, "bajo_1000_msnm": 173},
+  "subsistencia_kwh_mes": {
+    "desde_1000_msnm": 130,
+    "bajo_1000_msnm": 173
+  },
   "programa_meta": {
     "nombre": "Programa transitorio de uso eficiente de energía (meta de consumo)",
     "resolucion": "CREG 101 120 de 2026 (ajustes: CREG 101 142 de 2026 y Circular CREG 348 de 2026)",
     "desde": "2026-09",
     "hasta": "2027-02",
     "hasta_es_estimado": true,
-    "banda_neutra": [0.9, 1.1],
-    "recargo": {"1": 0.30, "2": 0.30, "3": 0.30, "4": 0.50, "5": 0.50, "6": 0.50},
-    "ahorro_maximo_reconocido": 0.30,
+    "banda_neutra": [
+      0.9,
+      1.1
+    ],
+    "recargo": {
+      "1": 0.3,
+      "2": 0.3,
+      "3": 0.3,
+      "4": 0.5,
+      "5": 0.5,
+      "6": 0.5
+    },
+    "ahorro_maximo_reconocido": 0.3,
     "fuente": "https://www.enel.com.co/content/dam/enel-co/meta-de-consumo/QA_INCENTIVO_USO_EFICIENTE_DE_ENERG%C3%8DA_EL%C3%89CTRICA.pdf"
   },
   "empresas": {
@@ -22,31 +35,331 @@
           "fuente": "https://www.enel.com.co/content/dam/enel-co/espa%C3%B1ol/personas/1-17-1/2026/pliego-tarifario-digital-junio-2026.pdf",
           "leido": "2026-12-29",
           "cu": {
-            "operador":   {"G": 357.3264, "T": 46.9108, "D": 300.0230, "Cv": 80.9159, "PR": 68.0206, "R": 22.6959, "CU": 875.8926},
-            "compartida": {"G": 357.3264, "T": 46.9108, "D": 274.9227, "Cv": 80.9159, "PR": 68.0206, "R": 22.6959, "CU": 850.7923},
-            "cliente":    {"G": 357.3264, "T": 46.9108, "D": 249.8224, "Cv": 80.9159, "PR": 68.0206, "R": 22.6959, "CU": 825.6920}
+            "operador": {
+              "G": 357.3264,
+              "T": 46.9108,
+              "D": 300.023,
+              "Cv": 80.9159,
+              "PR": 68.0206,
+              "R": 22.6959,
+              "CU": 875.8926
+            },
+            "compartida": {
+              "G": 357.3264,
+              "T": 46.9108,
+              "D": 274.9227,
+              "Cv": 80.9159,
+              "PR": 68.0206,
+              "R": 22.6959,
+              "CU": 850.7923
+            },
+            "cliente": {
+              "G": 357.3264,
+              "T": 46.9108,
+              "D": 249.8224,
+              "Cv": 80.9159,
+              "PR": 68.0206,
+              "R": 22.6959,
+              "CU": 825.692
+            }
           },
           "subsistencia": {
-            "1": {"operador": 405.8647, "compartida": 394.4903, "cliente": 384.4893},
-            "2": {"operador": 507.3310, "compartida": 493.1129, "cliente": 480.6117},
-            "3": {"operador": 744.5087, "compartida": 723.1735, "cliente": 701.8382}
+            "1": {
+              "operador": 405.8647,
+              "compartida": 394.4903,
+              "cliente": 384.4893
+            },
+            "2": {
+              "operador": 507.331,
+              "compartida": 493.1129,
+              "cliente": 480.6117
+            },
+            "3": {
+              "operador": 744.5087,
+              "compartida": 723.1735,
+              "cliente": 701.8382
+            }
           },
-          "estratos_5_6": {"operador": 1051.0711, "compartida": 1020.9508, "cliente": 990.8304}
+          "estratos_5_6": {
+            "operador": 1051.0711,
+            "compartida": 1020.9508,
+            "cliente": 990.8304
+          }
         },
         "2026-08": {
           "fuente": "https://www.enel.com.co/content/dam/enel-co/espa%C3%B1ol/personas/1-17-1/2026/pliego%20tarifario%20digital%20_agosto_2026.pdf",
           "leido": "2026-12-29",
           "cu": {
-            "operador":   {"G": 374.9931, "T": 49.3138, "D": 278.1338, "Cv": 83.3438, "PR": 71.7330, "R": 6.0877, "CU": 863.6052},
-            "compartida": {"G": 374.9931, "T": 49.3138, "D": 253.5734, "Cv": 83.3438, "PR": 71.7330, "R": 6.0877, "CU": 839.0448},
-            "cliente":    {"G": 374.9931, "T": 49.3138, "D": 229.0130, "Cv": 83.3438, "PR": 71.7330, "R": 6.0877, "CU": 814.4844}
+            "operador": {
+              "G": 374.9931,
+              "T": 49.3138,
+              "D": 278.1338,
+              "Cv": 83.3438,
+              "PR": 71.733,
+              "R": 6.0877,
+              "CU": 863.6052
+            },
+            "compartida": {
+              "G": 374.9931,
+              "T": 49.3138,
+              "D": 253.5734,
+              "Cv": 83.3438,
+              "PR": 71.733,
+              "R": 6.0877,
+              "CU": 839.0448
+            },
+            "cliente": {
+              "G": 374.9931,
+              "T": 49.3138,
+              "D": 229.013,
+              "Cv": 83.3438,
+              "PR": 71.733,
+              "R": 6.0877,
+              "CU": 814.4844
+            }
           },
           "subsistencia": {
-            "1": {"operador": 408.1123, "compartida": 396.6748, "cliente": 386.6185},
-            "2": {"operador": 510.1405, "compartida": 495.8436, "cliente": 483.2732},
-            "3": {"operador": 734.0644, "compartida": 713.1881, "cliente": 692.3117}
+            "1": {
+              "operador": 408.1123,
+              "compartida": 396.6748,
+              "cliente": 386.6185
+            },
+            "2": {
+              "operador": 510.1405,
+              "compartida": 495.8436,
+              "cliente": 483.2732
+            },
+            "3": {
+              "operador": 734.0644,
+              "compartida": 713.1881,
+              "cliente": 692.3117
+            }
           },
-          "estratos_5_6": {"operador": 1036.3262, "compartida": 1006.8538, "cliente": 977.3813}
+          "estratos_5_6": {
+            "operador": 1036.3262,
+            "compartida": 1006.8538,
+            "cliente": 977.3813
+          }
+        },
+        "2026-09": {
+          "fuente": "https://www.enel.com.co/content/dam/enel-co/espa%C3%B1ol/personas/1-17-1/2026/pliego-tarifario-digital-septiembre-2026.pdf",
+          "leido": "2026-12-31",
+          "cu": {
+            "operador": {
+              "G": 384.3223,
+              "T": 43.8332,
+              "D": 282.8183,
+              "Cv": 82.4119,
+              "PR": 72.0091,
+              "R": 9.6517,
+              "CU": 875.0465
+            },
+            "compartida": {
+              "G": 384.3223,
+              "T": 43.8332,
+              "D": 258.2823,
+              "Cv": 82.4119,
+              "PR": 72.0091,
+              "R": 9.6517,
+              "CU": 850.5105
+            },
+            "cliente": {
+              "G": 384.3223,
+              "T": 43.8332,
+              "D": 233.7462,
+              "Cv": 82.4119,
+              "PR": 72.0091,
+              "R": 9.6517,
+              "CU": 825.9744
+            }
+          },
+          "subsistencia": {
+            "1": {
+              "operador": 409.7214,
+              "compartida": 398.2388,
+              "cliente": 388.1428
+            },
+            "2": {
+              "operador": 512.1518,
+              "compartida": 497.7986,
+              "cliente": 485.1786
+            },
+            "3": {
+              "operador": 743.7895,
+              "compartida": 722.9339,
+              "cliente": 702.0782
+            }
+          },
+          "estratos_5_6": {
+            "operador": 1050.0558,
+            "compartida": 1020.6126,
+            "cliente": 991.1693
+          }
+        },
+        "2026-10": {
+          "fuente": "https://www.enel.com.co/content/dam/enel-co/espa%C3%B1ol/personas/1-17-1/2026/pliego-tarifario-digital-octubre-2026.pdf",
+          "leido": "2026-12-31",
+          "cu": {
+            "operador": {
+              "G": 439.707,
+              "T": 49.6428,
+              "D": 289.6637,
+              "Cv": 81.3122,
+              "PR": 81.2365,
+              "R": 48.9651,
+              "CU": 990.5273
+            },
+            "compartida": {
+              "G": 439.707,
+              "T": 49.6428,
+              "D": 264.9545,
+              "Cv": 81.3122,
+              "PR": 81.2365,
+              "R": 48.9651,
+              "CU": 965.8181
+            },
+            "cliente": {
+              "G": 439.707,
+              "T": 49.6428,
+              "D": 240.2454,
+              "Cv": 81.3122,
+              "PR": 81.2365,
+              "R": 48.9651,
+              "CU": 941.109
+            }
+          },
+          "subsistencia": {
+            "1": {
+              "operador": 411.2028,
+              "compartida": 399.6786,
+              "cliente": 389.5461
+            },
+            "2": {
+              "operador": 514.0035,
+              "compartida": 499.5984,
+              "cliente": 486.9328
+            },
+            "3": {
+              "operador": 841.9482,
+              "compartida": 820.9454,
+              "cliente": 799.9427
+            }
+          },
+          "estratos_5_6": {
+            "operador": 1188.6328,
+            "compartida": 1158.9817,
+            "cliente": 1129.3308
+          }
+        },
+        "2026-11": {
+          "fuente": "https://www.enel.com.co/content/dam/enel-co/espa%C3%B1ol/personas/1-17-1/2026/pliego%20tarifario%20digital%20_noviembre_2026.pdf",
+          "leido": "2026-12-31",
+          "cu": {
+            "operador": {
+              "G": 411.1302,
+              "T": 49.0489,
+              "D": 283.3512,
+              "Cv": 86.171,
+              "PR": 77.1918,
+              "R": 110.0452,
+              "CU": 1016.9383
+            },
+            "compartida": {
+              "G": 411.1302,
+              "T": 49.0489,
+              "D": 258.6739,
+              "Cv": 86.171,
+              "PR": 77.1918,
+              "R": 110.0452,
+              "CU": 992.261
+            },
+            "cliente": {
+              "G": 411.1302,
+              "T": 49.0489,
+              "D": 233.9966,
+              "Cv": 86.171,
+              "PR": 77.1918,
+              "R": 110.0452,
+              "CU": 967.5837
+            }
+          },
+          "subsistencia": {
+            "1": {
+              "operador": 412.0201,
+              "compartida": 400.473,
+              "cliente": 390.3204
+            },
+            "2": {
+              "operador": 515.0251,
+              "compartida": 500.5914,
+              "cliente": 487.9006
+            },
+            "3": {
+              "operador": 864.3976,
+              "compartida": 843.4219,
+              "cliente": 822.4461
+            }
+          },
+          "estratos_5_6": {
+            "operador": 1220.326,
+            "compartida": 1190.7132,
+            "cliente": 1161.1004
+          }
+        },
+        "2026-12": {
+          "fuente": "https://www.enel.com.co/content/dam/enel-co/espa%C3%B1ol/personas/1-17-1/2026/Consulta-de-tarifario-de-energ%C3%ADa-diciembre-2026.pdf",
+          "leido": "2026-12-31",
+          "cu": {
+            "operador": {
+              "G": 415.2417,
+              "T": 51.1045,
+              "D": 286.0296,
+              "Cv": 85.7026,
+              "PR": 79.9776,
+              "R": 146.6953,
+              "CU": 1064.7513
+            },
+            "compartida": {
+              "G": 415.2417,
+              "T": 51.1045,
+              "D": 261.1483,
+              "Cv": 85.7026,
+              "PR": 79.9776,
+              "R": 146.6953,
+              "CU": 1039.87
+            },
+            "cliente": {
+              "G": 415.2417,
+              "T": 51.1045,
+              "D": 236.2669,
+              "Cv": 85.7026,
+              "PR": 79.9776,
+              "R": 146.6953,
+              "CU": 1014.9886
+            }
+          },
+          "subsistencia": {
+            "1": {
+              "operador": 425.9005,
+              "compartida": 415.948,
+              "cliente": 405.9954
+            },
+            "2": {
+              "operador": 532.3757,
+              "compartida": 519.935,
+              "cliente": 507.4943
+            },
+            "3": {
+              "operador": 905.0386,
+              "compartida": 883.8895,
+              "cliente": 862.7403
+            }
+          },
+          "estratos_5_6": {
+            "operador": 1277.7016,
+            "compartida": 1247.844,
+            "cliente": 1217.9863
+          }
         }
       }
     },
@@ -59,31 +372,276 @@
           "fuente": "https://www.epm.com.co/content/dam/epm/clientes-y-usuarios/energia/tarifas-energia/Tarifas%202026/1.PublicacionTarifasEnero172026_ANT_OM.pdf",
           "leido": "2026-12-29",
           "cu": {
-            "operador":   {"G": 295.62, "T": 54.14, "D": 315.57, "Cv": 113.66, "PR": 63.50, "R": 16.70, "CU": 859.19},
-            "compartida": {"G": 295.62, "T": 54.14, "D": 281.22, "Cv": 113.66, "PR": 63.50, "R": 16.70, "CU": 824.84},
-            "cliente":    {"G": 295.62, "T": 54.14, "D": 246.87, "Cv": 113.66, "PR": 63.50, "R": 16.70, "CU": 790.49}
+            "operador": {
+              "G": 295.62,
+              "T": 54.14,
+              "D": 315.57,
+              "Cv": 113.66,
+              "PR": 63.5,
+              "R": 16.7,
+              "CU": 859.19
+            },
+            "compartida": {
+              "G": 295.62,
+              "T": 54.14,
+              "D": 281.22,
+              "Cv": 113.66,
+              "PR": 63.5,
+              "R": 16.7,
+              "CU": 824.84
+            },
+            "cliente": {
+              "G": 295.62,
+              "T": 54.14,
+              "D": 246.87,
+              "Cv": 113.66,
+              "PR": 63.5,
+              "R": 16.7,
+              "CU": 790.49
+            }
           },
           "subsistencia": {
-            "1": {"operador": 403.89, "compartida": 391.38, "cliente": 378.88},
-            "2": {"operador": 504.86, "compartida": 489.23, "cliente": 473.60},
-            "3": {"operador": 730.31, "compartida": 701.11, "cliente": 671.92}
+            "1": {
+              "operador": 403.89,
+              "compartida": 391.38,
+              "cliente": 378.88
+            },
+            "2": {
+              "operador": 504.86,
+              "compartida": 489.23,
+              "cliente": 473.6
+            },
+            "3": {
+              "operador": 730.31,
+              "compartida": 701.11,
+              "cliente": 671.92
+            }
           },
-          "estratos_5_6": {"operador": 1031.03, "compartida": 989.81, "cliente": 948.59}
+          "estratos_5_6": {
+            "operador": 1031.03,
+            "compartida": 989.81,
+            "cliente": 948.59
+          }
+        },
+        "2026-09": {
+          "fuente": "https://www.epm.com.co/content/dam/epm/clientes-y-usuarios/energia/tarifas-energia/Tarifas%202026/9.PublicacionTarifasSeptiembre162026_ANT_OM.pdf",
+          "leido": "2026-12-31",
+          "cu": {
+            "operador": {
+              "G": 401.35,
+              "T": 43.83,
+              "D": 310.79,
+              "Cv": 119.21,
+              "PR": 77.59,
+              "R": 5.61,
+              "CU": 958.38
+            },
+            "compartida": {
+              "G": 401.35,
+              "T": 43.83,
+              "D": 279.21,
+              "Cv": 119.21,
+              "PR": 77.59,
+              "R": 5.61,
+              "CU": 926.81
+            },
+            "cliente": {
+              "G": 401.35,
+              "T": 43.83,
+              "D": 247.64,
+              "Cv": 119.21,
+              "PR": 77.59,
+              "R": 5.61,
+              "CU": 895.23
+            }
+          },
+          "subsistencia": {
+            "1": {
+              "operador": 425.51,
+              "compartida": 412.33,
+              "cliente": 399.16
+            },
+            "2": {
+              "operador": 531.88,
+              "compartida": 515.41,
+              "cliente": 498.94
+            },
+            "3": {
+              "operador": 814.63,
+              "compartida": 787.79,
+              "cliente": 760.95
+            }
+          },
+          "estratos_5_6": {
+            "operador": 1150.06,
+            "compartida": 1112.17,
+            "cliente": 1074.28
+          }
         },
         "2026-10": {
           "fuente": "https://www.epm.com.co/content/dam/epm/clientes-y-usuarios/energia/tarifas-energia/Tarifas%202026/10.PublicacionTarifasOctubre162026_ANT_OM.pdf",
           "leido": "2026-12-29",
           "cu": {
-            "operador":   {"G": 403.50, "T": 49.64, "D": 297.88, "Cv": 114.28, "PR": 75.48, "R": 50.50, "CU": 991.29},
-            "compartida": {"G": 403.50, "T": 49.64, "D": 266.10, "Cv": 114.28, "PR": 75.48, "R": 50.50, "CU": 959.51},
-            "cliente":    {"G": 403.50, "T": 49.64, "D": 234.33, "Cv": 114.28, "PR": 75.48, "R": 50.50, "CU": 927.73}
+            "operador": {
+              "G": 403.5,
+              "T": 49.64,
+              "D": 297.88,
+              "Cv": 114.28,
+              "PR": 75.48,
+              "R": 50.5,
+              "CU": 991.29
+            },
+            "compartida": {
+              "G": 403.5,
+              "T": 49.64,
+              "D": 266.1,
+              "Cv": 114.28,
+              "PR": 75.48,
+              "R": 50.5,
+              "CU": 959.51
+            },
+            "cliente": {
+              "G": 403.5,
+              "T": 49.64,
+              "D": 234.33,
+              "Cv": 114.28,
+              "PR": 75.48,
+              "R": 50.5,
+              "CU": 927.73
+            }
           },
           "subsistencia": {
-            "1": {"operador": 427.04, "compartida": 413.82, "cliente": 400.60},
-            "2": {"operador": 533.81, "compartida": 517.28, "cliente": 500.75},
-            "3": {"operador": 842.59, "compartida": 815.58, "cliente": 788.57}
+            "1": {
+              "operador": 427.04,
+              "compartida": 413.82,
+              "cliente": 400.6
+            },
+            "2": {
+              "operador": 533.81,
+              "compartida": 517.28,
+              "cliente": 500.75
+            },
+            "3": {
+              "operador": 842.59,
+              "compartida": 815.58,
+              "cliente": 788.57
+            }
           },
-          "estratos_5_6": {"operador": 1189.54, "compartida": 1151.41, "cliente": 1113.28}
+          "estratos_5_6": {
+            "operador": 1189.54,
+            "compartida": 1151.41,
+            "cliente": 1113.28
+          }
+        },
+        "2026-11": {
+          "fuente": "https://www.epm.com.co/content/dam/epm/clientes-y-usuarios/energia/tarifas-energia/Tarifas%202026/11.PublicacionTarifasNoviembre182026_ANT_OM.pdf",
+          "leido": "2026-12-31",
+          "cu": {
+            "operador": {
+              "G": 415.35,
+              "T": 49.05,
+              "D": 299.91,
+              "Cv": 114.32,
+              "PR": 80.54,
+              "R": 103.63,
+              "CU": 1062.8
+            },
+            "compartida": {
+              "G": 415.35,
+              "T": 49.05,
+              "D": 268.15,
+              "Cv": 114.32,
+              "PR": 80.54,
+              "R": 103.63,
+              "CU": 1031.04
+            },
+            "cliente": {
+              "G": 415.35,
+              "T": 49.05,
+              "D": 236.39,
+              "Cv": 114.32,
+              "PR": 80.54,
+              "R": 103.63,
+              "CU": 999.28
+            }
+          },
+          "subsistencia": {
+            "1": {
+              "operador": 427.89,
+              "compartida": 414.64,
+              "cliente": 401.4
+            },
+            "2": {
+              "operador": 534.87,
+              "compartida": 518.31,
+              "cliente": 501.74
+            },
+            "3": {
+              "operador": 903.38,
+              "compartida": 876.38,
+              "cliente": 849.39
+            }
+          },
+          "estratos_5_6": {
+            "operador": 1275.36,
+            "compartida": 1237.24,
+            "cliente": 1199.13
+          }
+        },
+        "2026-12": {
+          "fuente": "https://www.epm.com.co/content/dam/epm/clientes-y-usuarios/energia/tarifas-energia/Tarifas%202026/12.PublicacionTarifasDiciembre162026_ANT_OM.pdf",
+          "leido": "2026-12-31",
+          "cu": {
+            "operador": {
+              "G": 347.42,
+              "T": 51.1,
+              "D": 316.11,
+              "Cv": 116.47,
+              "PR": 71.18,
+              "R": 136.13,
+              "CU": 1038.41
+            },
+            "compartida": {
+              "G": 347.42,
+              "T": 51.1,
+              "D": 284.45,
+              "Cv": 116.47,
+              "PR": 71.18,
+              "R": 136.13,
+              "CU": 1006.75
+            },
+            "cliente": {
+              "G": 347.42,
+              "T": 51.1,
+              "D": 252.79,
+              "Cv": 116.47,
+              "PR": 71.18,
+              "R": 136.13,
+              "CU": 975.09
+            }
+          },
+          "subsistencia": {
+            "1": {
+              "operador": 429.46,
+              "compartida": 416.16,
+              "cliente": 402.86
+            },
+            "2": {
+              "operador": 536.82,
+              "compartida": 520.2,
+              "cliente": 503.58
+            },
+            "3": {
+              "operador": 882.65,
+              "compartida": 855.74,
+              "cliente": 828.83
+            }
+          },
+          "estratos_5_6": {
+            "operador": 1246.09,
+            "compartida": 1208.1,
+            "cliente": 1170.11
+          }
         }
       }
     }
