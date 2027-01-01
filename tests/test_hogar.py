@@ -26,6 +26,10 @@ def test_nevera_usa_tablas_upme(h):
     vieja = h.estimar(estrato=4, personas=1, municipio="Bogotá", aparatos=[{"id": "nevera", "tamano": "pequena", "edad": "mas_de_20"}])
     assert vieja["consumo_estimado_kwh"] == 79  # tabla 19
     assert vieja["ahorros"][0]["kwh_mes"] == round(79 - 19.8, 1)
+    assert "de de" not in vieja["por_aparato"][0]["como_se_calcula"]
+    calida = h.estimar(estrato=4, personas=1, municipio="Girardot", aparatos=[{"id": "nevera", "tamano": "pequena", "edad": "mas_de_20"}])
+    assert calida["consumo_estimado_kwh"] == round(79 * 1.2, 1)
+    assert calida["ahorros"][0]["kwh_mes"] == pytest.approx(1.2 * (79 - 19.8), abs=0.2)  # misma base de clima en los dos lados
 
 
 def test_ducha_y_plancha_escalan_con_personas(h):

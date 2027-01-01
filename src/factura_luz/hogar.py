@@ -107,8 +107,10 @@ class Hogar:
             kwh = n["nueva_kwh_mes"][tam][clima]
             txt = f"nevera {tam} eficiente en clima {self.d['climas'][clima].split(' (')[0].lower()}: {_n(kwh, 1)} kWh al mes"
         else:
-            kwh = n["antigua_kwh_mes"][edad][tam]
-            txt = f"nevera {tam} de {n['edades'][edad].lower()}: {_n(kwh, 1)} kWh al mes (dato nacional, sin ajuste por clima)"
+            base = n["antigua_kwh_mes"][edad][tam]
+            kwh = round(base * n["factor_clima"][clima], 1)
+            ajuste = "" if clima == "frio" else f", × {_n(n['factor_clima'][clima])} por clima {self.d['climas'][clima].split(' (')[0].lower()}"
+            txt = f"nevera {tam}, {n['edades'][edad].lower()}: {_n(base, 1)} kWh al mes{ajuste}"
         return float(kwh), txt
 
     def _kwh(self, a: dict[str, Any], clima: str, personas: int) -> tuple[float, str, dict[str, Any]]:
@@ -116,7 +118,7 @@ class Hogar:
         aid = a.get("id")
         if aid == "nevera":
             kwh, txt = self._nevera(a, clima)
-            return kwh, txt, {"id": "nevera", "nombre": "Nevera", "grupo": "Cocina", "fuente": self.d["nevera"]["fuente"]}
+            return kwh, txt, {"id": "nevera", "nombre": "Nevera", "grupo": "Cocina", "fuente": self.d["nevera"]["fuente"], "nota": self.d["nevera"]["nota_clima"]}
         if aid == "otro":
             w = _num(a.get("potencia_w"), "La potencia del otro aparato", 0, 20000)
             h = _num(a.get("horas_dia"), "Las horas al día del otro aparato", 0, 24)

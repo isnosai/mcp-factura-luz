@@ -61,6 +61,8 @@
   },
   "nevera": {
     "fuente": "upme_bid_2025",
+    "factor_clima": {"frio": 1.0, "templado": 1.1, "calido": 1.2},
+    "nota_clima": "La tabla 21 del estudio sube el consumo 10 % en clima templado y 20 % en cálido frente al frío. Aplico los mismos factores a las neveras antiguas de la tabla 19, que no traen ajuste por clima, para comparar las dos con la misma base.",
     "nueva_kwh_mes": {
       "pequena": {"frio": 19.8, "templado": 21.8, "calido": 23.8},
       "mediana": {"frio": 32.1, "templado": 35.3, "calido": 38.5},

@@ -467,7 +467,7 @@ function armarHogar(cat) {
   $("h-municipio").innerHTML = `<optgroup label="Enel · Bogotá y Cundinamarca">${grupo("enel")}</optgroup><optgroup label="EPM · Antioquia">${grupo("epm")}</optgroup><option value="otro">Otro municipio…</option>`;
   const fuente = k => cat.fuentes[k] ? cat.fuentes[k].nombre : "";
   const n = cat.nevera;
-  const filas = [{ id: "nevera", nombre: "Nevera", grupo: "Cocina", calculo: "nevera", fuente: n.fuente }].concat(cat.aparatos);
+  const filas = [{ id: "nevera", nombre: "Nevera", grupo: "Cocina", calculo: "nevera", fuente: n.fuente, nota: n.nota_clima }].concat(cat.aparatos);
   let html = "", g = null;
   const orden = ["Cocina", "Agua caliente", "Ropa", "Iluminación", "Entretenimiento", "Trabajo y estudio", "Clima", "Otros"];
   filas.sort((a, b) => orden.indexOf(a.grupo) - orden.indexOf(b.grupo));
