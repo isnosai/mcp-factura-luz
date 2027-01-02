@@ -57,9 +57,9 @@ _EXPLICACION_ESPECIAL: list[tuple[list[str], str]] = [
      "En 2026 varias localidades de Bogotá pasaron el aseo del recibo del agua al de la luz, ahora mensual: revisa que no te "
      "cobren el mismo periodo en los dos recibos. Según la CRA, el aumento por la nueva fórmula del aseo se aplazó al 1 de julio de 2027."),
     (["alumbrado"],
-     "En Bogotá el alumbrado público no va en la factura de luz: desde 2027 se paga una vez al año con el predial, y solo estratos "
-     "4 a 6 y predios muy costosos. Si vives en Bogotá y te lo cobran aquí, pregunta qué es. En otros municipios sí puede venir "
-     "en la factura de luz como impuesto municipal."),
+     "En Bogotá el alumbrado público no va en la factura de luz: desde 2027 se paga con el impuesto predial. Entre las viviendas, "
+     "lo pagan los estratos 4 a 6, y los de estratos 1 a 3 solo si el predio vale más de 20.000 UVT. Si vives en Bogotá y te lo "
+     "cobran aquí, pregunta qué es. En otros municipios sí puede venir en la factura de luz como impuesto municipal."),
 ]
 
 
